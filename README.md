@@ -25,8 +25,8 @@ database or contact form — all content lives in typed data files and the page 
 Requirements: **Node.js 20.9 or newer** and npm.
 
 ```bash
-git clone https://github.com/Aditya43Ux/aditya-portfolio.git
-cd aditya-portfolio
+git clone https://github.com/Aditya43Ux/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
@@ -134,8 +134,8 @@ vercel                 # preview deployment
 vercel --prod          # production deployment
 ```
 
-Vercel detects Next.js automatically; no `vercel.json` is required (build command `next build`, output
-handled by the Next.js builder, Node.js 20+).
+`vercel.json` pins the framework preset to Next.js (build command `next build`, Node.js 20+), so no
+dashboard configuration is needed.
 
 ### Other hosts
 
