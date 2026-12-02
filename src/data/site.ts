@@ -25,7 +25,7 @@ export const site = {
    * Paste your LinkedIn profile URL here, e.g. "https://www.linkedin.com/in/your-handle/".
    * While it is empty, LinkedIn links are hidden everywhere on the site.
    */
-  linkedin: "https://www.linkedin.com/in/aditya-choudhary-",
+  linkedin: "https://www.linkedin.com/in/aditya43ux/",
 
   availability: {
     /** Set to false to hide the availability badge. */
