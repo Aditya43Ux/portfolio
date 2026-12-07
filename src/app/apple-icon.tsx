@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** Home-screen icon for iOS: the same contour mark as the favicon. */
+/** Home-screen icon for iOS: the same plotted-curve mark as the favicon. */
 export default function AppleIcon() {
   return new ImageResponse(
     <div
@@ -13,29 +13,26 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0c0c0c",
+        background: "#f4f0e6",
       }}
     >
-      <svg width="140" height="140" viewBox="0 0 64 64">
-        <circle
-          cx="32"
-          cy="32"
-          r="23"
+      <svg width="150" height="150" viewBox="0 0 64 64">
+        <path
+          d="M12 9v43h45"
           fill="none"
-          stroke="#ecebe6"
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
+          stroke="#1a1d29"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <circle
-          cx="32"
-          cy="32"
-          r="14"
+        <path
+          d="M17 14c5 20 13 27 34 30"
           fill="none"
-          stroke="#ecebe6"
-          strokeOpacity="0.7"
-          strokeWidth="1.5"
+          stroke="#1a1d29"
+          strokeWidth="4"
+          strokeLinecap="round"
         />
-        <circle cx="32" cy="32" r="4.5" fill="#ecebe6" />
+        <circle cx="51" cy="44" r="5" fill="#c8402a" />
       </svg>
     </div>,
     size,

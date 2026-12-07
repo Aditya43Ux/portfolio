@@ -1,25 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter_Tight, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, IBM_Plex_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
   display: "swap",
 });
@@ -70,8 +69,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0c",
-  colorScheme: "dark",
+  themeColor: "#f4f0e6",
+  colorScheme: "light",
 };
 
 const personJsonLd = {
@@ -105,9 +104,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
+      className={`${bricolage.variable} ${plexMono.variable} ${caveat.variable} antialiased`}
     >
-      <body className="grain min-h-dvh">
+      <body className="notebook min-h-dvh">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -116,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-bone focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
         >
           Skip to content
         </a>

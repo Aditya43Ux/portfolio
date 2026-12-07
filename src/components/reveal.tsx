@@ -103,3 +103,26 @@ export function StaggerItem({
     </m.li>
   );
 }
+
+/** Highlighter stroke that sweeps in behind its text when scrolled into view. */
+export function MarkerReveal({
+  children,
+  className,
+  delay = 0.35,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <m.span
+      className={`marker ${className ?? ""}`}
+      initial={{ backgroundSize: "0% 46%" }}
+      whileInView={{ backgroundSize: "100% 46%" }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.9, ease, delay }}
+    >
+      {children}
+    </m.span>
+  );
+}

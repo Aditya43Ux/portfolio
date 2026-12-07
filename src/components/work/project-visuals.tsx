@@ -1,13 +1,15 @@
 import type { ProjectVisual } from "@/data/projects";
 
 /**
- * Hand-built, monochrome SVG illustrations for each project. They are
+ * Hand-built, pen-on-paper SVG illustrations for each project. They are
  * schematic diagrams of what each system does — not screenshots and not data.
  */
 
 const W = 600;
 const H = 440;
-const INK = "#ecebe6";
+const INK = "currentColor";
+const RED = "var(--color-accent)";
+const PAPER = "var(--color-card)";
 const mono = { fontFamily: "var(--font-mono)" } as const;
 
 function Label({
@@ -93,8 +95,8 @@ function PipelineVisual() {
                     width={colW}
                     height={40}
                     rx={3}
-                    fill={INK}
-                    fillOpacity={highlight ? 0.92 : 0.04}
+                    fill={highlight ? RED : INK}
+                    fillOpacity={highlight ? 0.95 : 0.04}
                     stroke={INK}
                     strokeOpacity={highlight ? 0 : 0.18}
                   />
@@ -104,7 +106,7 @@ function PipelineVisual() {
                     width={colW * (0.62 - c * 0.08)}
                     height={5}
                     rx={2.5}
-                    fill={highlight ? "#0c0c0c" : INK}
+                    fill={highlight ? PAPER : INK}
                     fillOpacity={highlight ? 0.85 : 0.45}
                   />
                   <rect
@@ -113,7 +115,7 @@ function PipelineVisual() {
                     width={colW * 0.35}
                     height={4}
                     rx={2}
-                    fill={highlight ? "#0c0c0c" : INK}
+                    fill={highlight ? PAPER : INK}
                     fillOpacity={highlight ? 0.5 : 0.2}
                   />
                 </g>
@@ -168,7 +170,7 @@ function PipelineVisual() {
           cx={W - left - 6 - i * 26}
           cy={384}
           r={i === 2 ? 6 : 3}
-          fill={INK}
+          fill={i === 2 ? RED : INK}
           fillOpacity={i === 2 ? 0.9 : 0.3}
         />
       ))}
@@ -234,8 +236,8 @@ function GridVisual() {
         width={cell + 4}
         height={cell + 4}
         fill="none"
-        stroke={INK}
-        strokeWidth={1.5}
+        stroke={RED}
+        strokeWidth={2}
       />
       <line
         x1={left + 12.5 * cell}
@@ -326,7 +328,7 @@ function ForecastVisual() {
       />
       <polygon points={[...upper, ...lower].join(" ")} fill={INK} fillOpacity={0.14} />
       <path d={hist} stroke={INK} strokeOpacity={0.85} strokeWidth={1.6} fill="none" />
-      <path d={fc} stroke={INK} strokeWidth={1.6} strokeDasharray="5 5" fill="none" />
+      <path d={fc} stroke={RED} strokeWidth={1.8} strokeDasharray="5 5" fill="none" />
       {Array.from({ length: history }, (_, i) => (
         <circle
           key={i}
@@ -444,8 +446,8 @@ function NetworkVisual() {
             width={118}
             height={48}
             rx={24}
-            fill={INK}
-            fillOpacity={model.name === "TextCNN" ? 0.92 : 0.05}
+            fill={model.name === "TextCNN" ? RED : INK}
+            fillOpacity={model.name === "TextCNN" ? 0.95 : 0.05}
             stroke={INK}
             strokeOpacity={0.35}
           />
@@ -454,7 +456,7 @@ function NetworkVisual() {
             y={model.y + 4}
             textAnchor="middle"
             fontSize={13}
-            fill={model.name === "TextCNN" ? "#0c0c0c" : INK}
+            fill={model.name === "TextCNN" ? PAPER : INK}
             style={mono}
           >
             {model.name}
@@ -501,7 +503,7 @@ export function ProjectVisualArt({ visual, title }: { visual: ProjectVisual; tit
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={title}
-      className="h-auto w-full"
+      className="h-auto w-full text-ink"
       fill="none"
     >
       <Visual />

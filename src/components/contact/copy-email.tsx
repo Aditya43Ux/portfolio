@@ -24,7 +24,7 @@ export function CopyEmail({ email }: { email: string }) {
           // Clipboard unavailable (e.g. insecure context): the mailto link still works.
         }
       }}
-      className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm transition-colors duration-300 hover:border-bone"
+      className="btn-ink h-11 gap-2 text-sm"
     >
       {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
       <span>{copied ? "Copied" : "Copy email"}</span>

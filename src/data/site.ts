@@ -43,8 +43,8 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const navItems = [
-  { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "education", label: "Education" },
+  { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
 ] as const;

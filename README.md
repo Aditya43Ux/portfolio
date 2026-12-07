@@ -4,21 +4,23 @@ Personal portfolio of **Aditya Choudhary**, AI/ML developer and full-stack engin
 
 **Live site:** https://adityachoudhary.vercel.app
 
-A single-page, editorial-style site with a charcoal and silver palette: an animated contour-line hero, an
-indexed "Selected Work" section, About, Education & Certifications, and Contact. There is no backend,
+A single-page site designed as an engineer's **lab notebook**: warm graph paper, blue-black ink, a red
+margin rule and handwritten notes. The hero plots a hand-annotated training-loss curve, projects are
+written up as taped-in experiment pages (objective, results, what I built, apparatus, caveats), and the
+contact section is a postcard. Sections, in order: About, Education & Certifications, Selected Work, Contact. There is no backend,
 database or contact form — all content lives in typed data files and the page is prerendered as static HTML.
 
 ## Tech stack
 
-| Area      | Choice                                                                           |
-| --------- | -------------------------------------------------------------------------------- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components)                  |
-| Language  | TypeScript (strict)                                                              |
-| Styling   | Tailwind CSS 4 (theme tokens in `src/app/globals.css`)                           |
-| Motion    | Framer Motion (`LazyMotion` + `domAnimation`), CSS keyframes for the hero        |
-| Icons     | Lucide                                                                           |
-| Fonts     | Inter Tight, Instrument Serif, Geist Mono via `next/font` (self-hosted at build) |
-| Hosting   | Vercel (free Hobby plan)                                                         |
+| Area      | Choice                                                                            |
+| --------- | --------------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components)                   |
+| Language  | TypeScript (strict)                                                               |
+| Styling   | Tailwind CSS 4 (theme tokens in `src/app/globals.css`)                            |
+| Motion    | Framer Motion (`LazyMotion` + `domAnimation`), CSS keyframes for the hero         |
+| Icons     | Lucide                                                                            |
+| Fonts     | Bricolage Grotesque, IBM Plex Mono, Caveat via `next/font` (self-hosted at build) |
+| Hosting   | Vercel (free Hobby plan)                                                          |
 
 ## Getting started
 
@@ -54,7 +56,7 @@ src/
   app/
     layout.tsx            Fonts, metadata (SEO, Open Graph, canonical), JSON-LD Person schema
     page.tsx              The single page: assembles all sections
-    globals.css           Colour/typography tokens, hero + marquee keyframes, reduced-motion rules
+    globals.css           Paper/ink tokens, notebook components (tape, stamp, marker), keyframes
     opengraph-image.tsx   Social sharing image (generated at build time)
     apple-icon.tsx        iOS home-screen icon (generated at build time)
     icon.svg              Favicon
@@ -62,12 +64,11 @@ src/
     not-found.tsx         404 page
   components/
     site-header.tsx       Fixed header, active-section highlight, mobile menu
-    hero/                 Hero, animated contour field (server SVG), local time
+    hero/                 Hero, hand-annotated training curve (server SVG), local time
     work/                 Selected Work: index, project entries, SVG illustrations, parallax frame
     about.tsx             About, approach, grouped skills
     education.tsx         Education timeline and certifications
     contact/              Contact section and copy-email button
-    focus-strip.tsx       Slow ticker of focus areas
     reveal.tsx            Scroll-reveal helpers (fade-up, line mask, stagger)
     motion-provider.tsx   LazyMotion + reduced-motion config
   data/
@@ -111,7 +112,7 @@ groups render as rows; add or remove groups freely.
 
 ### Colours and fonts
 
-Colour tokens (`--color-ink`, `--color-bone`, `--color-silver`, `--color-mute`, ...) are defined in the
+Colour tokens (`--color-paper`, `--color-ink`, `--color-accent`, `--color-ballpoint`, `--color-marker`, ...) are defined in the
 `@theme` block of `src/app/globals.css`. Fonts are configured in `src/app/layout.tsx`.
 
 ## Deployment
@@ -146,7 +147,7 @@ so use a host with a Next.js adapter (Vercel, Netlify, Cloudflare via OpenNext).
 
 - Semantic landmarks, one `h1`, ordered headings, skip link, visible focus styles, labelled links
   ("opens in a new tab"), keyboard-operable mobile menu with focus trap and Escape to close.
-- `prefers-reduced-motion` disables the hero, marquee and scroll animations.
+- `prefers-reduced-motion` disables the hero pen strokes and scroll animations.
 - No raster images: all visuals are inline SVG; fonts are self-hosted by `next/font`.
 - The page is prerendered as static HTML; only the header, scroll reveals, local clock and copy button
   hydrate on the client.

@@ -25,7 +25,7 @@ export function SiteHeader() {
 
   // Highlight the nav item of the section currently in view.
   useEffect(() => {
-    // The hero ("top") is observed too, so the highlight clears when scrolling back above Work.
+    // The hero ("top") is observed too, so the highlight clears when scrolling back above the first section.
     const sections = ["top", ...navItems.map((item) => item.id)]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -89,11 +89,11 @@ export function SiteHeader() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
           scrolled || open
-            ? "border-b border-line bg-ink/80 backdrop-blur-md"
+            ? "border-b border-rule-strong bg-paper/85 backdrop-blur-md"
             : "border-b border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:pl-12 lg:pr-12">
           <a
             href="#top"
             className="group flex items-center gap-3 text-sm"
@@ -101,11 +101,16 @@ export function SiteHeader() {
           >
             <span
               aria-hidden
-              className="grid size-8 place-items-center rounded-full border border-line-strong font-mono text-[0.68rem] tracking-wider transition-colors duration-300 group-hover:bg-bone group-hover:text-ink"
+              className="grid size-9 -rotate-6 place-items-center border-[1.5px] border-ink bg-card font-mono text-[0.72rem] font-semibold tracking-wider shadow-[3px_3px_0_var(--color-accent)] transition-transform duration-300 group-hover:rotate-0"
             >
               {site.initials}
             </span>
-            <span className="sr-only font-medium tracking-tight sm:not-sr-only">{site.name}</span>
+            <span className="sr-only leading-tight sm:not-sr-only">
+              <span className="block font-semibold tracking-tight">{site.name}</span>
+              <span className="block font-mono text-[0.62rem] uppercase tracking-[0.08em] text-pencil">
+                Lab notebook · vol. 01
+              </span>
+            </span>
             <span className="sr-only">, back to top</span>
           </a>
 
@@ -118,16 +123,16 @@ export function SiteHeader() {
                     <a
                       href={`#${item.id}`}
                       aria-current={isActive ? "true" : undefined}
-                      className={`group relative flex items-baseline gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ${
-                        isActive ? "text-bone" : "text-mute hover:text-bone"
+                      className={`group relative flex items-baseline gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors duration-300 ${
+                        isActive ? "text-ink" : "text-graphite hover:text-ink"
                       }`}
                     >
-                      <span className="font-mono text-[0.62rem] text-dim">0{index + 1}</span>
+                      <span className="font-mono text-[0.66rem] text-accent">§{index + 1}</span>
                       {item.label}
                       <span
                         aria-hidden
-                        className={`absolute inset-0 -z-10 rounded-full border border-line-strong transition-[opacity,transform] duration-500 ${
-                          isActive ? "scale-100 opacity-100" : "scale-90 opacity-0"
+                        className={`absolute inset-x-2 bottom-1.5 -z-10 h-[45%] origin-left -skew-x-6 bg-marker transition-transform duration-500 ${
+                          isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                         }`}
                       />
                     </a>
@@ -144,7 +149,7 @@ export function SiteHeader() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="relative flex h-10 items-center gap-3 rounded-full border border-line-strong px-4 text-sm md:hidden"
+            className="relative flex h-10 items-center gap-3 border-[1.5px] border-ink bg-card px-4 text-sm font-medium shadow-[3px_3px_0_var(--color-accent)] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
@@ -174,18 +179,18 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col justify-between overflow-y-auto bg-ink px-5 pb-8 pt-6 sm:px-8 md:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col justify-between overflow-y-auto bg-paper px-5 pb-8 pt-6 sm:px-8 md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.3 } }}
             transition={{ duration: 0.4, ease }}
           >
             <nav aria-label="Mobile">
-              <ul className="border-t border-line">
+              <ul className="border-t border-rule-strong">
                 {navItems.map((item, index) => (
                   <m.li
                     key={item.id}
-                    className="border-b border-line"
+                    className="border-b border-rule-strong"
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease, delay: 0.05 + index * 0.06 }}
@@ -195,10 +200,10 @@ export function SiteHeader() {
                       onClick={() => setOpen(false)}
                       className="flex items-baseline justify-between py-5"
                     >
-                      <span className="text-[2.6rem] font-medium leading-none tracking-[-0.04em]">
+                      <span className="text-[2.6rem] font-extrabold leading-none tracking-[-0.04em]">
                         {item.label}
                       </span>
-                      <span className="font-mono text-xs text-mute">0{index + 1}</span>
+                      <span className="font-mono text-sm text-accent">§ 0{index + 1}</span>
                     </a>
                   </m.li>
                 ))}
@@ -214,7 +219,7 @@ export function SiteHeader() {
               <AvailabilityBadge />
               <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
                 <li>
-                  <a href={`mailto:${site.email}`} className="link-underline break-all">
+                  <a href={`mailto:${site.email}`} className="squiggle break-all">
                     {site.email}
                   </a>
                 </li>

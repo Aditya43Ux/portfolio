@@ -9,6 +9,9 @@ export const intro =
 export const aboutStatement =
   "I like taking an idea all the way — from the first sketch, through architecture and implementation, to a tested, deployed product.";
 
+/** Part of the statement above that gets a highlighter stroke. Must appear in it verbatim. */
+export const aboutHighlight = "a tested, deployed product";
+
 export const aboutParagraphs = [
   "I am a Computer Science Engineering student interested in developing intelligent software products, AI-powered applications, predictive systems and full-stack web solutions.",
   "My interests span Artificial Intelligence, Machine Learning, Deep Learning, NLP, Data Analytics, Backend Engineering and modern web development — and most of all the point where they meet: models that are useful because they sit inside real, well-built software.",

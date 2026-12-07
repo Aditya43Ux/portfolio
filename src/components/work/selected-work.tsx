@@ -1,4 +1,3 @@
-import { ArrowDownRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { SectionHeading } from "../section-heading";
 import { Reveal, StaggerItem, StaggerList } from "../reveal";
@@ -7,42 +6,50 @@ import { ProjectEntry } from "./project-entry";
 export function SelectedWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="sheet">
         <SectionHeading
           id="work-title"
-          index="01"
+          index="03"
           title="Selected Work"
-          aside={`${String(projects.length).padStart(2, "0")} projects`}
+          note="a.k.a. the experiments"
+          aside={`${String(projects.length).padStart(2, "0")} write-ups`}
         />
 
-        <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-10 sm:mt-16">
-          <Reveal className="col-span-12 lg:col-span-4">
-            <p className="max-w-sm text-[1.05rem] leading-relaxed text-silver">
+        <div className="mt-12 grid gap-x-10 gap-y-10 sm:mt-16 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="max-w-sm text-[1.05rem] leading-relaxed text-graphite">
               Intelligent applications taken from idea to working software — enterprise tools,
-              forecasting systems and machine-learning services.
+              forecasting systems and machine-learning services. Each one is written up the way
+              I&apos;d log an experiment.
             </p>
           </Reveal>
 
-          {/* Project index */}
-          <nav aria-label="Project index" className="col-span-12 lg:col-span-8">
-            <StaggerList className="border-t border-line">
+          {/* Table of contents with dotted leaders */}
+          <nav aria-label="Project index" className="lg:col-span-8">
+            <p className="label mb-3">Contents</p>
+            <StaggerList className="border-t-[1.5px] border-ink">
               {projects.map((project) => (
-                <StaggerItem key={project.slug} className="border-b border-line">
+                <StaggerItem key={project.slug}>
                   <a
                     href={`#${project.slug}`}
-                    className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-4 transition-colors duration-300 sm:grid-cols-[3rem_1fr_14rem_auto]"
+                    className="group flex items-baseline gap-3 py-3.5 sm:gap-4"
                   >
-                    <span className="font-mono text-xs text-dim transition-colors group-hover:text-silver">
+                    <span className="w-8 shrink-0 font-mono text-xs text-accent">
                       {project.number}
                     </span>
-                    <span className="text-lg font-medium tracking-[-0.02em] transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:translate-x-2 sm:text-xl">
-                      {project.name}
+                    <span className="text-lg font-semibold tracking-[-0.02em] transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:translate-x-1.5 sm:text-xl">
+                      <span className="squiggle">{project.name}</span>
                     </span>
-                    <span className="hidden text-sm text-mute sm:block">{project.category}</span>
-                    <ArrowDownRight
+                    <span
                       aria-hidden
-                      className="size-4 text-mute transition-all duration-500 group-hover:rotate-[-45deg] group-hover:text-bone"
+                      className="min-w-6 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-rule-strong"
                     />
+                    <span className="hidden font-mono text-xs uppercase tracking-[0.05em] text-pencil sm:block">
+                      {project.category}
+                    </span>
+                    <span aria-hidden className="font-mono text-xs text-ink">
+                      →
+                    </span>
                   </a>
                 </StaggerItem>
               ))}
@@ -50,7 +57,7 @@ export function SelectedWork() {
           </nav>
         </div>
 
-        <div className="mt-20 sm:mt-28">
+        <div className="mt-20 space-y-20 sm:mt-28 sm:space-y-28">
           {projects.map((project, index) => (
             <ProjectEntry
               key={project.slug}
